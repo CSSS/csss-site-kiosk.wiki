@@ -13,3 +13,26 @@ The health check on the autoupdater is limited; all it tests is that the `/healt
 
 1. **If the Kiosk’s health checks passed and it’s running the broken version**, you’ll need to push a new version so that it can upgrade to that version.
 2. **If the Kiosk is not running the new version because of a health check failure**, you can delete the release on GitHub. You’ll also need to delete the tag in the git tree.
+
+
+## How do I change the behaviour of the auto-updater?
+
+- Disable: prevents future runs, but doesn't interrupt a current one.
+```powershell
+Disable-ScheduledTask -TaskName "CSSS-Kiosk-Updater"
+```
+
+- Stop: stops the current run immediately, be careful with this.
+```powershell
+Stop-ScheduledTask -TaskName "CSSS-Kiosk-Updater"
+```
+
+- Enable: re-enables the scheduled task.
+```powershell
+Enable-ScheduledTask -TaskName "CSSS-Kiosk-Updater"
+```
+
+- Unregister: deletes the task completely.
+```powershell
+Unregister-ScheduledTask -TaskName "CSSS-Kiosk-Updater"
+```
