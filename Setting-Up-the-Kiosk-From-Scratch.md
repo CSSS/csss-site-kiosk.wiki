@@ -117,15 +117,13 @@ servy-cli install `
  --recoveryAction="RestartService" `
  --maxRestartAttempts=5
 ```
-
-
-**\- Don’t put any non-application files into `C:\app\csss-kiosk`, or else the auto-updater will delete them.**
-\- Logs will be rotated out when they reach 5MB (`rotationSize=5`) and only 1 old file will be kept (`--maxRotations=1`)
+  - **Don’t put any non-application files into `C:\app\csss-kiosk`, or else the auto-updater will delete them.**
+  - Logs will be rotated out when they reach 5MB (`rotationSize=5`) and only 1 old file will be kept (`--maxRotations=1`)
 
 4. **DELETE THE ENVIRONMENT VARIABLES. THIS IS VERY IMPORTANT SO PEOPLE CAN’T GET THE `KIOSK_API_SECRET`.**
-- `Remove-Item Env:SERVY_ENVIRONMENT_VARIABLES`
-- `Clear-History`
-- You probably also want to exit out of this terminal and open a new one so people can’t scroll back and see what was typed.
+  1. `Remove-Item Env:SERVY_ENVIRONMENT_VARIABLES`
+  2. `Clear-History`
+  3. You probably also want to exit out of this terminal and open a new one so people can’t scroll back and see what was typed.
 5. Start the service: `servy-cli start --name="CSSS-Kiosk-Server"`.
    1. Verify it's running with `Get-Service -Name "CSSS-Kiosk-Server"`
 6. Servy now runs the Proxy server **before anyone even logs in**. It will also attempt to restart the server if it goes down, with 5 max restart attempts before it gives up. You can test this by going to http://localhost:SERVER\_PORT on the Kiosk; the web app should show up.
@@ -154,9 +152,11 @@ At this point the Kiosk application’s server should be running in the backgrou
 4. Once you’ve verified it works, you’ll register this to run every on an interval.
    1. Move `scripts/csss-kiosk-scheduled-task.ps1` into `C:\app\scripts\csss-kiosk\`
    2. Run
-      ```powershell
-      powershell -NoProfile -ExecutionPolicy Bypass -File C:\apps\scripts\csss-kiosk\csss-kiosk-scheduled-task.ps1
-      ```
+```powershell
+
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\apps\scripts\csss-kiosk\csss-kiosk-scheduled-task.ps1
+```
+
 5. Confirm it’s running:
    1. `Get-ScheduledTask -TaskName "CSSS-Kiosk-Updater"`
    2. `Get-ScheduledTaskInfo -TaskName "CSSS-Kiosk-Updater"`
