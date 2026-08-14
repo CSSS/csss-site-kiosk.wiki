@@ -170,6 +170,9 @@ This will cause the Demo account to automatically be signed into on reboot AND l
 1. **Before you do this make sure you log into Demo at least once. Log back in to Admin afterwards and follow these steps.**
 2. Settings \> Accounts \> Other Users \> Set up a kiosk
 3. Choose the Demo account, pick Microsoft Edge or Chrome and set the URL to the Kiosk’s (at the time of writing it’s `http://localhost:8080`)
-   - **This will configure auto sign-in for that account on boot and locks the session to a full-screen browser.**
-   - See FAQ’s “How do I get out of Kiosk mode?” to service the device.
+    1. Use the digital/interactive signage option. This assumes the application is one page and there will be one tab.
+    2. Idle/session timeout indicates how long it will take for the app to go back home when there is no interaction. Set this to something long-ish, like 5 minutes.
+    3. Enable "Restart if closed".
 4. Now whenever you’re not logged in, Demo will attempt to log in and even after reboots.
+- **This will configure auto sign-in for that account on boot and locks the session to a full-screen browser.**
+- See FAQ’s “How do I get out of Kiosk mode?” to service the device.
