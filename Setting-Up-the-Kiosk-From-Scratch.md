@@ -1,4 +1,3 @@
-
 I’m going to assume you have a Windows 11 device, with two accounts: Admin and Demo. Admin has administrator access and is password protected. Demo must be non-Admin and have no password.
 
 You are going to do most of the setup on Admin, but the kiosk will be running on Demo. This will set the demo account to Windows 11, which will lock down a lot of things.
@@ -40,8 +39,14 @@ As **Demo**:
 You’ll want to disable sleep and the screensaver to ensure the Kiosk is always on.
 As **Admin** run the following commands in an admin-level Powershell:
 
-1. `powercfg /change monitor-timeout-ac 0`
-2. `powercfg /change standby-timeout-ac 0`
+
+```powershell
+# 1.Disable screensaver
+powercfg /change monitor-timeout-ac 0
+
+# 2.Disable standby
+powercfg /change standby-timeout-ac 0
+```
 
 ### Disable toast notification
 
@@ -75,7 +80,10 @@ Do this on **Admin**.
 3. Lock down permissions on the Kiosk folder with this command:
    1. `icacls C:\apps /inheritance:r /grant:r "SYSTEM:(OI)(CI)F" "Administrators:(OI)(CI)F"`
       1. This will make the Kiosk application files not be accessible by Demo.
-4. The Kiosk application should be able to be launched now, but not readable by the Demo account. You can test this by running the server file `node C:\apps\csss-kiosk\server.js`.
+4. The Kiosk application should be able to be launched now, but not readable by the Demo account. You can test this by trying to run the server file. It should fail to start, but it will attempt to.
+```powershell
+node C:\apps\csss-kiosk\server\server.js
+```
 5. You should also make the directories `C:\apps\logs\csss-kiosk\` and `C:\apps\scripts\csss-kiosk`.
 
 * Note: If you accidentally locked down permissions before you extracted the application use:
@@ -89,7 +97,7 @@ Kiosk mode automatically restarts the browser to our web application, but Servy 
 
 1. Set up the environment variables
    1. The frontend shouldn’t need any setup since it’s built with production variables.
-   2. You’ll need to set these up using [Servy’s recommended way](https://github.com/aelassas/servy/wiki/Servy-CLI):
+   2. You’ll need to set the variables below up using [Servy’s recommended way](https://github.com/aelassas/servy/wiki/Servy-CLI):
       1. `NODE_ENV=production`
       2. `KIOSK_API_SECRET=<...>`: This should be the web server’s `KIOSK_SECRET` environment variable.
       3. `PROXY_TARGET=https://sfucsss.org`
@@ -148,9 +156,9 @@ At this point the Kiosk application’s server should be running in the backgrou
    1. Updates with no new version.
    2. Updates with a new version. You can edit the `VERSION` file to be different from the latest release.
    3. Test a broken release and ensure the rollback feature works.
-   4. Use `powershell -ExecutionPolicy Bypass -File C:\apps\`
+   4. Use `powershell -ExecutionPolicy Bypass -File C:\apps\scripts\csss-kiosk\csss-kiosk-updater.ps1`
 4. Once you’ve verified it works, you’ll register this to run every on an interval.
-   1. Move `scripts/csss-kiosk-scheduled-task.ps1` into `C:\app\scripts\csss-kiosk\`
+   1. Move `csss-kiosk-scheduled-task.ps1` into `C:\app\scripts\csss-kiosk\`
    2. Run
 ```powershell
 
@@ -160,8 +168,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\apps\scripts\csss-kiosk\c
 5. Confirm it’s running:
    1. `Get-ScheduledTask -TaskName "CSSS-Kiosk-Updater"`
    2. `Get-ScheduledTaskInfo -TaskName "CSSS-Kiosk-Updater"`
-      1. If this returns `LastTaskResult` of `0` then you should be good.
-   3. You can also check the logs, where you specific `$LogFile`.
+   3. You should see it will run in the next minute, then at a set interval after that.
+   4. You can also check the logs, where you specified `$LogFile`.
 
 ### Set the Demo account to use Kiosk mode
 
