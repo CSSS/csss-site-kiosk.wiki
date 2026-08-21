@@ -23,7 +23,26 @@ This section outlines the workflow to update the Kiosk application. A couple of 
 
 The first step is to create a tagged release package on GitHub. There is a GitHub Action in the repository, `.github/workflows/release.yml`, that triggers when a tagged release is pushed/created on GitHub and creates a new release package. **This should be done on your own device, not the Kiosk.**
 
-### Option 1: GitHub
+### Option 1: Git CLI (recommended)
+
+1. Make sure you’re on `master` branch and have no uncommitted changes.
+   1. Double-check you have the latest version of `master` checked out i.e. run `git pull`.
+2. Go into the `server` directory and run the command `npm version <major/minor/patch> --no-git-tag-version`.
+   1. `--no-git-tag-version` ensures you don’t create a tag for the backend.
+3. Go into the `frontend` directory and run the command `npm version <major/minor/patch> --no-git-tag-version`
+   1. This should be exactly the same command you ran in step 2\.
+4. **BOTH** `server/package.json` and `frontend/package.json` should have the same version.
+5. Add and commit these version bumps.
+   1. `git add server/package.json frontend/package.json`
+   2. `git commit -m “v<major>.<minor>.<patch>”`
+6. Add the tag and push it up to GitHub.
+   1. `git tag -a v<major>.<minor>.<patch> -m "Release v<major>.<minor>.<patch>` # or whatever message you want
+   2. `git push --follow-tags`
+7. You’re done\! The GitHub action should build and add the package to this release.
+
+### Option 2: GitHub
+
+Note: This will create a release and then the build will trigger, so the autoupdater may see a release, but not the package. This just means the auto-update script will fail and you'll need to wait until it tries again.
 
 1. Go to the [repository](https://github.com/CSSS/csss-site-kiosk) on GitHub.
 2. Click on “Create a new release”.
@@ -40,22 +59,7 @@ The first step is to create a tagged release package on GitHub. There is a GitHu
 6. The title will probably be the same as the tag, but you can name it whatever.
 7. You’re done\! The GitHub action should build and add the package to this release.
 
-### Option 2: Git CLI
 
-1. Make sure you’re on `master` branch and have no uncommitted changes.
-   1. Double-check you have the latest version of `master` checked out i.e. run `git pull`.
-2. Go into the `server` directory and run the command `npm version <major/minor/patch> --no-git-tag-version`.
-   1. `--no-git-tag-version` ensures you don’t create a tag for the backend.
-3. Go into the `frontend` directory and run the command `npm version <major/minor/patch> --no-git-tag-version`
-   1. This should be exactly the same command you ran in step 2\.
-4. **BOTH** `server/package.json` and `frontend/package.json` should have the same version.
-5. Add and commit these version bumps.
-   1. `git add server/package.json frontend/package.json`
-   2. `git commit -m “v<major>.<minor>.<patch>”`
-6. Add the tag and push it up to GitHub.
-   1. `git tag v<major>.<minor>.<patch>`
-   2. `git push --follow-tags`
-7. You’re done\! The GitHub action should build and add the package to this release.
 
 ## Auto-update script
 
