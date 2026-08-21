@@ -175,12 +175,26 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\apps\scripts\csss-kiosk\c
 
 This will cause the Demo account to automatically be signed into on reboot AND launch the browser to the Kiosk application. The application will run in full-screen and it will block access to the desktop, taskbar, and system settings.
 
+<details>
+
+<summary>Kiosk mode keeps failing</summary>
+
+The Windows service that manages this, AssignedAccessManagerService, may not be enabled. To enable it:
+
+1. Hit `Windows + R`, type in `services.msc` and press `Enter` or click `OK`.
+2. Find **AssignedAccessManager Service** in the list and double-click it.
+3. Change "Startup type" to "Automatic".
+4. Hit "Start".
+5. Click "OK".
+
+</details>
+
 1. **Before you do this make sure you log into Demo at least once. Log back in to Admin afterwards and follow these steps.**
 2. Settings \> Accounts \> Other Users \> Set up a kiosk
-3. Choose the Demo account, pick Microsoft Edge or Chrome and set the URL to the Kiosk’s (at the time of writing it’s `http://localhost:8080`)
-    1. Use the digital/interactive signage option. This assumes the application is one page and there will be one tab.
-    2. Idle/session timeout indicates how long it will take for the app to go back home when there is no interaction. Set this to something long-ish, like 5 minutes.
-    3. Enable "Restart if closed".
+3. Choose the Demo account, pick Microsoft Edge.
+    1. Use "As a digital sign or interactive display".
+    2. For the website URL use `http://localhost:<SERVER_PORT>`.
+    2. Idle/session timeout indicates how long it will take for the app to go back home when there is no interaction. Set this to something like 5 minutes.
 4. Now whenever you’re not logged in, Demo will attempt to log in and even after reboots.
 - **This will configure auto sign-in for that account on boot and locks the session to a full-screen browser.**
 - See FAQ’s “How do I get out of Kiosk mode?” to service the device.
