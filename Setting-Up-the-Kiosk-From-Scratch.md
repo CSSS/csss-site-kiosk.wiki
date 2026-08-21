@@ -58,7 +58,7 @@ This is so the device gets its updates, but not in the middle of the school day.
 As **Admin**:
 
 1. Settings \> Windows Update \> Advanced options \> Active hours
-2. I suggest 3AM, late enough most people won’t be in there, but early enough to fetch the bus schedules for the day.
+2. I suggest 8AM - 2AM for active hours.
 
 ## Setting up the environment
 
