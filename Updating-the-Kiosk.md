@@ -2,7 +2,6 @@ This section outlines the workflow to update the Kiosk application. A couple of 
 
 - You don’t need to make a tagged release if changes don’t affect end-users. For example, if you’re updating a build configuration or some developer tools, those don’t need to be released onto the Kiosk.
 - You can do this one of two ways: through the GUI on GitHUB or on the CLI. I suggest the CLI.
-- Make sure you’ve updated the version in `package.json` and `server/package.json`, if you’re using Option 1\. They should be the same. You can manually update them or use `npm version <major/minor/patch> --no-git-tag-version`.
 - Here are some guidelines on which version to bump:
   - `major`: Something was changed and you’ll need to hop on the Kiosk to make it run.
     - Server environment variables changed and Servy needs to be updated.
@@ -27,18 +26,16 @@ The first step is to create a tagged release package on GitHub. There is a GitHu
 
 1. Make sure you’re on `master` branch and have no uncommitted changes.
    1. Double-check you have the latest version of `master` checked out i.e. run `git pull`.
-2. Go into the `server` directory and run the command `npm version <major/minor/patch> --no-git-tag-version`.
+2. Run the command `npm version <major/minor/patch> --no-git-tag-version` in the project root.
    1. `--no-git-tag-version` ensures you don’t create a tag for the backend.
-3. Go into the `frontend` directory and run the command `npm version <major/minor/patch> --no-git-tag-version`
-   1. This should be exactly the same command you ran in step 2\.
-4. **BOTH** `server/package.json` and `frontend/package.json` should have the same version.
-5. Add and commit these version bumps.
-   1. `git add server/package.json frontend/package.json`
+3. **BOTH** `server/package.json` and `frontend/package.json` should have the same version.
+4. Add and commit the updated files.
+   1. `git add package.json package-lock.json`
    2. `git commit -m “v<major>.<minor>.<patch>”`
-6. Add the tag and push it up to GitHub.
+5. Add the tag and push it up to GitHub.
    1. `git tag -a v<major>.<minor>.<patch> -m "Release v<major>.<minor>.<patch>` # or whatever message you want
    2. `git push --follow-tags`
-7. You’re done\! The GitHub action should build and add the package to this release.
+6. You’re done\! The GitHub action should build and add the package to this release.
 
 ### Option 2: GitHub
 
@@ -58,8 +55,6 @@ Note: This will create a release and then the build will trigger, so the autoupd
 5. Generate release notes. This is optional, but it’s nice to have a summary of the changes, plus you can see who your top or new contributors are.
 6. The title will probably be the same as the tag, but you can name it whatever.
 7. You’re done\! The GitHub action should build and add the package to this release.
-
-
 
 ## Auto-update script
 
