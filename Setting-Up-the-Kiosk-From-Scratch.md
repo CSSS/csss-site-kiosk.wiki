@@ -102,8 +102,10 @@ Kiosk mode automatically restarts the browser to our web application, but Servy 
       2. `KIOSK_API_SECRET=<...>`: This should be the web server’s `KIOSK_SECRET` environment variable.
       3. `PROXY_TARGET=https://sfucsss.org`
       4. `SERVER_PORT=<...>`: this can be whatever, but make sure it matches the URL the one Kiosk mode uses. At the time of writing it’s 8080\.
-      5. TL;DR: set the environment variables:
-         `$env:SERVY_ENVIRONMENT_VARIABLES = “NODE_ENV=production; KIOSK_API_SECRET=<...>; PROXY_TARGET=https://sfucsss.org; SERVER_PORT=<...>”`
+      5. `KIOSK_UPDATE_LOG_PATH=C:\apps\logs\csss-kiosk\csss-kiosk-update-log.txt`
+      6. `KIOSK_STDERR_LOG_PATH=C:\apps\logs\csss-kiosk\stderr.log`
+      7. TL;DR: set the environment variables:
+         `$env:SERVY_ENVIRONMENT_VARIABLES = “NODE_ENV=production; KIOSK_API_SECRET=<...>; PROXY_TARGET=https://sfucsss.org; SERVER_PORT=<...>; KIOSK_UPDATE_LOG_PATH=C:\apps\logs\csss-kiosk\csss-kiosk-update-log.txt; KIOSK_STDERR_LOG_PATH=C:\apps\logs\csss-kiosk\stderr.log”`
 2. Install the Kiosk server as a service:
 ```powershell
 
