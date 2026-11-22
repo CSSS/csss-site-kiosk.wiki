@@ -65,6 +65,30 @@ As **Admin**:
 1. Settings \> Windows Update \> Advanced options \> Active hours
 2. I suggest 8AM - 2AM for active hours.
 
+### Disabling swipe gestures
+
+Windows allows swipes in Edge to open up side panels, e.g. swipe from the left edge to the right and something may open. This allows them to escape the web app so you want to disable it. You can do this with Windows Group Policies.
+
+1. Press **Win + R**, type in `gpedit.msc`, and hit enter. You should see "Local Group Policy Editor" open. You can also search for `Edit group policy`.
+2. In the file tree on the left, click on **Computer Configuration > Administrative Templates > Windows Components > Edge UI**. The right panel should display some items.
+3.In the right panel, double-click **Allow edge swipe** and set it to **Disabled**.
+4. Restart the computer to apply this change.
+
+### Disabling USB storage on the Demo account
+
+For access reasons, the USB ports are not disabled so people can plug things into the Kiosk. To reduce the impact of someone trying to move stuff onto the Kiosk, we have disabled storage devices from being inserted on the Demo account.
+
+1. Press **Win + R**, type in `mmc`, and hit enter. You should see "Console 1" open.
+2. At the top menu, click **File** > **Add/Remove Snap-in...**
+3. Select Group Policy Object Editor from the left list and click **Add** >.
+5. In the pop-up wizard, click Browse (do not click Finish yet).
+6. Switch to the Users tab, select your Kiosk local user account (Demo in this case), and click OK.
+7. Click Finish, then click OK to load the policy editor for that account.
+8. In the left pane of the MMC window, expand Local Computer\Demo Policy > User Configuration > Administrative Templates > System > Removable Storage Access.
+9. Double-click **All Removable Storage classes: Deny all access**.
+10. Select **Enabled**, click **Apply**, and click **OK**.
+11. Restart the Kiosk.
+
 ## Setting up the environment
 
 Make sure you’ve downloaded all the software mentioned above (Node and Servy).
